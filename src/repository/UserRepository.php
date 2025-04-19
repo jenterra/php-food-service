@@ -74,7 +74,7 @@ class UserRepository implements RepositoryInterface
 
         $results = $stmt->fetchAll(\PDO::FETCH_ASSOC);
 
-        return array_map(fn($row) => User::fromQueryResult($row), $results);
+        return User::fromQueryArrayResult($results);
     }
 
     public function save(mixed $entity): ?User
