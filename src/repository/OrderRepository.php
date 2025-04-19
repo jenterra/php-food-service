@@ -3,7 +3,6 @@
 namespace app\repository;
 
 use app\conf\Database;
-use app\model\entity\Food;
 use app\model\entity\Order;
 
 class OrderRepository implements RepositoryInterface
@@ -123,15 +122,7 @@ class OrderRepository implements RepositoryInterface
 
         return $result ? $entity : null;
     }
-
-    public function delete(mixed $entity): int
-    {
-        $id = $entity->id;
-        $stmt = $this->db->prepare("DELETE FROM " . self::TABLE_NAME . " WHERE id = :id");
-        $stmt->execute(['id' => $id]);
-        return $stmt->rowCount();
-    }
-
+    
     public function deleteByKey(string $key): int
     {
         $stmt = $this->db->prepare("DELETE FROM " . self::TABLE_NAME . " WHERE id = :id");
